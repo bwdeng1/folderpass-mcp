@@ -40,6 +40,8 @@ Most quick MCP file scripts either break in production (HTTP 400 on `Transfer-En
 4. **Safe-by-Default + Self-Diagnostics (`doctor` & `audit`)**  
    Generates a 16-character cryptographic PIN automatically, hides host filesystem paths on `/authorize`, blocks `javascript:`/`data:` redirect injection and private-IP SSRF, logs every call to a secret-free `audit.jsonl`, and verifies live health with `folderpass doctor`.
 
+![FolderPass Secret Shield, RO guard, JSONL audit log, and snapshot undo](docs/images/05-safeguards-undo.png)
+
 ---
 
 ## Supported Web Clients
@@ -91,6 +93,8 @@ Concise string format (`{"notes": "/path/to/notes"}`) is also supported and defa
 
 Look for the printed **16-character Auth PIN** (or pass `--pin` / `FOLDERPASS_PIN`).
 
+![FolderPass serve startup and doctor diagnostics](docs/images/01-serve-doctor.png)
+
 ### 4. Expose a public HTTPS tunnel
 
 Pick one tunnel in a second terminal:
@@ -114,8 +118,15 @@ Pick one tunnel in a second terminal:
 1. Copy your tunnel HTTPS URL and append **`/mcp`** (e.g. `https://your-host.ts.net/mcp`).
 2. In **Gemini Web**: Settings → Connected Apps → Custom Apps → Add → paste URL → Next.
 3. On the FolderPass authorization screen, review the mounted workspace badges (`RO`/`RW`) and enter your PIN.
+
+![FolderPass OAuth PIN authorization screen with RO/RW workspace badges](docs/images/02-authorize-pin.png)
+
+![Gemini Web Custom Apps discovery showing 10 safe-mode tools](docs/images/03-gemini-bind.png)
+
 4. Open a fresh chat, type `@` to invoke your app, and test:
    > *List the mounted workspaces and summarize the README in `code`.*
+
+![Gemini Web invoking FolderPass MCP to inspect workspaces and read local docs](docs/images/04-gemini-chat.png)
 
 ### 6. Verify health anytime
 

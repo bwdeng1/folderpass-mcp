@@ -40,6 +40,8 @@
 4. **开箱体检与审计（`doctor` / `audit`）**  
    默认生成 16 位强随机 PIN、授权页默认隐藏宿主机绝对路径、拦截 `javascript:` 重定向与内网 SSRF、落盘零密钥 JSONL 审计日志，并提供 `folderpass doctor` 一键全链路体检。
 
+![出站脱敏盾、只读目录拦截、JSONL 审计与 undo 回滚演示](docs/images/05-safeguards-undo.png)
+
 ---
 
 ## 支持的网页端 AI
@@ -91,6 +93,8 @@ cd folderpass-mcp
 
 终端会输出自动生成的 **16 位授权 PIN**（也可用 `--pin` 或环境变量 `FOLDERPASS_PIN` 指定）。
 
+![FolderPass 启动与 doctor 全链路体检](docs/images/01-serve-doctor.png)
+
 ### 4. 开启公网 HTTPS 隧道
 
 另开一个终端，三选一：
@@ -114,8 +118,15 @@ cd folderpass-mcp
 1. 取公网域名末尾拼上 **`/mcp`**（例如 `https://your-host.ts.net/mcp`）。
 2. 打开 `gemini.google.com` → 设置 → 已关联的应用 → 自定义应用 → 添加 → 粘贴地址 → 下一步。
 3. 在弹出的 FolderPass 授权页确认挂载目录（`RO`/`RW` 标签），输入终端里的 PIN 确认授权。
+
+![FolderPass 授权页（隐藏宿主机路径，展示 RO/RW 目录标签）](docs/images/02-authorize-pin.png)
+
+![Gemini 网页版自动同步并列出 10 项安全模式工具](docs/images/03-gemini-bind.png)
+
 4. 新开对话输入 `@` 呼出应用，发送实测指令：
    > 列出你当前能访问的工作区，并读取 `code` 里的 README 总结要点。
+
+![Gemini 网页版 @ 呼出 FolderPass MCP 列出工作区并读档总结](docs/images/04-gemini-chat.png)
 
 ### 6. 随时体检排查
 
