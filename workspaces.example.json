@@ -1,0 +1,12 @@
+{
+  "notes": "/Users/yourname/Documents/notes",
+  "code": {
+    "path": "/Users/yourname/Documents/projects",
+    "mode": "ro",
+    "ignore": [
+      "dist/**",
+      "node_modules/**",
+      "*.local"
+    ]
+  }
+}

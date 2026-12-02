@@ -1,0 +1,20 @@
+#!/usr/bin/env python3
+"""Zero-install launcher for FolderPass MCP."""
+
+from __future__ import annotations
+
+import os
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+# Ensure stdlib package can run directly without pip install.
+sys.dont_write_bytecode = os.environ.get("PYTHONDONTWRITEBYTECODE", "") == "1"
+
+from folderpass.cli import main  # noqa: E402
+
+if __name__ == "__main__":
+    raise SystemExit(main())

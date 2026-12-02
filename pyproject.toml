@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "folderpass-mcp"
+version = "0.1.0"
+description = "Zero-dependency Python MCP server to safely connect Gemini, Claude & ChatGPT Web to local folders."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [
+  { name = "bwdeng1" },
+]
+keywords = ["mcp", "model-context-protocol", "gemini", "claude", "chatgpt", "oauth2", "filesystem", "tailscale"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = []
+
+[project.scripts]
+folderpass = "folderpass.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["folderpass*"]
